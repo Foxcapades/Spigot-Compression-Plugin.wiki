@@ -1,0 +1,150 @@
+= How To
+:icons: font
+
+== Change Compression Tool Texture
+
+[WARNING]
+--
+This will not change the texture for compression tools that have already been
+created!
+
+Only new compression tools will have the new texture.
+--
+
+1. <<make-id,Make a Texture ID>>
+2. Update the plugin config (`plugins/block-compression/config.yml`) by setting
+   the `zip-tool.texture` property to the new texture ID.
+3. Reload the plugin via the `/bcreload` command or by restarting the server.
+
+.config.yml
+[source, yaml]
+----
+zip-tool:
+  texture: Change this to the new texture ID!
+----
+
+[#make-id]
+=== Make a Compression Tool Texture ID
+
+The compression tool item is a player head with a custom skin attached.  To make
+a new texture, you must create a player skin with the head decorated as the
+compression tool.
+
+The following steps are generally applicable to the creation of any custom block
+by way of player heads, and is the approach used for the compression tool.
+
+[CAUTION]
+--
+This process involves temporarily changing a Minecraft account's skin.  Make
+sure to back up the original skin beforehand if needed.
+--
+
+==== 1. Create a Custom Texture
+
+There are online tools available for this purpose such as
+link:https://www.minecraftskins.com/skin-editor[The Skindex Minecraft Skin Editor]
+or you can go the old-fashioned route and use an image editor such as
+link:https://www.gimp.org/[GIMP] to create a texture.
+
+The original compression tool texture is available
+link:https://github.com/Foxcapades/Spigot-Compression-Plugin/blob/c827e4154ecd7c5a08bc70da93f3c8a1465b7474/docs/compressor-skin.png[here]
+for reference.
+
+==== 2. Get Your Account ID
+
+To get the texture reference for use as an item texture, the account ID for the
+Minecraft user who will temporarily have the target texture is required.
+
+To get the account ID from the Mojang API, copy the following URL into your
+browser and replace the text `YOUR_NAME_HERE` with your actual account username.
+
+----
+https://api.mojang.com/users/profiles/minecraft/YOUR_NAME_HERE
+----
+
+The result should be JSON that resembles the following:
+
+[source, json]
+----
+{
+  "id": "e6b4783efecd4741b5c090a57d8ba0ee",
+  "name": "SomeMinecraftUsername"
+}
+----
+
+The value you are after is under the key `id`, so for the above example
+output, it would be `e6b4783efecd4741b5c090a57d8ba0ee`.
+
+==== 3. Upload Your Texture
+
+Using the standard Minecraft profile editor (at
+link:https://www.minecraft.net[minecraft.net]) upload your custom texture as
+your character skin.  *THIS IS TEMPORARY* and your character skin may be changed
+back after this process is completed.
+
+==== 4. Get Your Raw Texture Data
+
+Once the texture is uploaded, you will once again be using the Mojang API to
+get the raw texture data.
+
+Copy the URL below into your browser, replacing the text `YOUR_ID_HERE` with the
+`id` value you got in step 2.
+
+----
+https://sessionserver.mojang.com/session/minecraft/profile/YOUR_ID_HERE
+----
+
+The example output should be JSON that resembles the following:
+
+[source, json]
+----
+{
+  "id": "e6b4783efecd4741b5c090a57d8ba0ee",
+  "name": "SomeMinecraftUsername",
+  "properties": [{
+    "name": "textures",
+    "value": "ewogICJ0aW1lc3RhbXAiIDogMTczMzE5ODk0MzQzNCwKICAicHJvZmlsZUlkIiA6ICJlNmI0NzgzZWZlY2Q0NzQxYjVjMDkwYTU3ZDhiYTBlZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTb21lTWluZWNyYWZ0VXNlcm5hbWUiLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYV9yZWFsbHlfbG9uZ19idW5jaF9vZl9sZXR0ZXJzX2FuZF9udW1iZXJzIgogICAgfQogIH0KfQ=="
+  }],
+  "profileActions": []
+}
+----
+
+The raw texture data you want is the long text value under the key `value`. This
+text is a base64 encoded JSON object containing the actual texture URL, which
+itself contains the texture ID we're after.
+
+In the example above, the value we want starts with:
+`ewogICJ0aW1lc3RhbXAiIDogMTczMzE5ODk0MzQzNCw`
+
+==== 5. Extract the Texture ID
+
+Using any base64 decoding tool (such as https://www.base64decode.org/) decode
+the long text from step 4 (not including the quotes).
+
+The decoded output should be JSON that resembles the following:
+
+[source, json]
+----
+{
+  "timestamp" : 1733198943434,
+  "profileId" : "e6b4783efecd4741b5c090a57d8ba0ee",
+  "profileName" : "SomeMinecraftUsername",
+  "textures" : {
+    "SKIN" : {
+      "url" : "http://textures.minecraft.net/texture/66d9a73fe3bb4a289ce1385e5e5a971f3920d1596fda487293a374879390d326"
+    }
+  }
+}
+----
+
+From that JSON the texture ID value is the end segment of the `SKIN` `url`
+value.  In the above example, the ID is
+`66d9a73fe3bb4a289ce1385e5e5a971f3920d1596fda487293a374879390d326`.
+
+That is the value that's needed in the plugin config.
+
+=== References
+
+* https://bukkit.org/threads/create-your-own-custom-head-texture.424286/
+* https://minecraft.wiki/w/Mojang_API#Query_player's_UUID
+
