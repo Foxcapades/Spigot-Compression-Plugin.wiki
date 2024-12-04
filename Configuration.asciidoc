@@ -1,4 +1,3 @@
-= Configuration
 :icons: font
 :required: pass:[<span style="color: red;">*</span>]
 :source-highlighter: highlight.js
@@ -16,6 +15,7 @@ ifdef::env-github[]
 :tip-caption: :bulb:
 :warning-caption: :warning:
 endif::env-github[]
+
 
 == Plugin Options
 

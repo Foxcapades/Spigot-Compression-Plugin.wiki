@@ -1,3 +1,20 @@
-= Localization
+:icons: font
+:required: pass:[<span style="color: red;">*</span>]
+:source-highlighter: highlight.js
+:highlightjs-theme: atom-one-light
+
+:repo-url: https://github.com/Foxcapades/Spigot-Compression-Plugin
+:blob-url: {repo-url}/blob/v2-development
+
+ifdef::env-github[]
+:required: $\color{red}{\textsf{*}}$
+:warning-caption: :warning:
+:caution-caption: :fire:
+:important-caption: :exclamation:
+:note-caption: :paperclip:
+:tip-caption: :bulb:
+:warning-caption: :warning:
+endif::env-github[]
+
 
 TODO
