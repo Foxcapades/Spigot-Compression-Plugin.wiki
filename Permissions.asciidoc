@@ -1,36 +1,64 @@
 = Permissions
 
+== General
+
 [#bcp-all]
-`block-compression.*`::
+=== `block-compression.*`
+
 Grants *all* permissions listed below.
+
+Granted By Default To::
+_none_
 
 == Items
 
 [#bcp-item-all]
-`block-compression.item.*`::
+=== `block-compression.item.*`
+
 Grants all of the following item permissions.
 
+Granted By Default To::
+_none_
+
+
 [#bcp-item-tool]
-`block-compression.item.tool`::
-Grants permission to craft and/or use the item compression tool.
+=== `block-compression.item.tool.*`
+
+Grants permission to craft and use the item compression tool.
+
+
+[#bcp-item-tool-craft]
+=== `block-compression.item.tool.craft`
+
+Grants permission to craft the item compression tool but does not grant permission to use it.
+
+
+[#bcp-item-tool-use]
+=== `block-compression.item.tool.use`
+
+Grants permission to use the item compression tool but does not grant permission to craft it.
+
 
 == Commands
 
 [#bcp-cmd-all]
-`block-compression.cmd.*`::
+=== `block-compression.cmd.*`
 Grants all of the following command permissions.
 
 [#bcp-cmd-zip]
-`block-compression.cmd.compress`::
+=== `block-compression.cmd.compress`
+
 Grants use of the commands:
-+
-* `/bcp compress`
-* `/compress`
+
+* link:Commands#bcp-compress[`/bcp compress`]
+* link:Commands#compress[`/compress`]
 
 [#bcp-cmd-give]
-`block-compression.cmd.give`::
-Grants use of the `/bcp give` command.
+=== `block-compression.cmd.give`
+
+Grants use of the link:Commands#bcp-give[`/bcp give`] command.
 
 [#bcp-cmd-reload]
-`block-compression.cmd.reload`::
-Grants use of the `/bcp reload` command.
+=== `block-compression.cmd.reload`
+
+Grants use of the link:Commands#bcp-reload[`/bcp reload`] command.

@@ -116,6 +116,7 @@ Examples::
 --
 
 
+[#compress]
 == `/compress`
 
 Opens the item compression GUI for the calling player as if they had used the compressor item.
