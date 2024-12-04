@@ -1,4 +1,3 @@
-= Commands
 :icons: font
 :required: pass:[<span style="color: red;">*</span>]
 
