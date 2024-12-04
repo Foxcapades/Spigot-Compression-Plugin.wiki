@@ -63,11 +63,9 @@ zip-tool:
 ----
 ====
 
-=== General Settings
-
 
 [#opt-version]
-==== `version`
+=== `version`
 
 Type:: `string`
 
@@ -81,7 +79,7 @@ doing.
 
 
 [#opt-trace]
-==== `trace-logging`
+=== `trace-logging`
 
 Type:: `boolean`
 
@@ -89,7 +87,7 @@ Whether plugin debug/trace level logging should be enabled.
 
 
 [#opt-locale]
-==== `locale`
+=== `locale`
 
 Type:: `string`
 
@@ -106,14 +104,14 @@ item stacks or compression tool items!
 
 
 [#opt-zip-tool]
-==== `zip-tool`
+=== `zip-tool`
 
 Type:: `object`
 
 Compresion tool item options.
 
 [#opt-zip-tool-texture]
-===== `texture`
+==== `texture`
 
 Type:: `string`
 
@@ -125,7 +123,7 @@ Changing this setting will not change the texture of already existing
 compression tool items!
 
 [#opt-zip-tool-recipe]
-===== `recipe`
+==== `recipe`
 
 Type:: `object`
 
@@ -133,7 +131,7 @@ Crafting recipe for the compression tool item.
 
 
 [#opt-zip-tool-recipe-ingredients]
-====== `ingredients`
+===== `ingredients`
 
 Type:: `object`
 
@@ -159,7 +157,7 @@ ingredients:
 ----
 
 [#opt-zip-tool-recipe-layout]
-====== `layout`
+===== `layout`
 
 Type:: `string`
 
