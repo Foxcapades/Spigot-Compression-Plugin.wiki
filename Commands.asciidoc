@@ -4,53 +4,142 @@
 
 ifdef::env-github[]
 :required: $\color{red}{\textsf{*}}$
-:tip-caption: :warning:
+:warning-caption: :warning:
 endif::env-github[]
 
 == `/bcp`
+
+Root plugin command, used as a container for all commands in the Block Compression plugin.
 
 Aliases::
 * `/bc`
 
 Arguments::
-. `subcommand`{required}
++
+[cols="1m,3a"]
+|===
+| <subcommand>{required} | Subcommand to execute
+|===
 
 Subcommands::
-* `compress`
-* `give`
-* `reload`
+* <<bcp-compress,`compress`>>
+* <<bcp-give,`give`>>
+* <<bcp-reload,`reload`>>
 
 Usage::
 `/bcp <subcommand> [options]`
 
-Root plugin command, used as a container for all commands in the Block Compression plugin.
 
+[#bcp-compress]
 === `/bcp compress`
-
-Aliases::
-* `cmp`
-* `zip`
-
-Usage::
-`/bcp compress`
 
 Opens the item compression GUI for the calling player as if they had used the compressor item.
 
 [WARNING]
 Cannot be used from the server console.
 
+Aliases::
+* `cmp`
+* `zip`
+
+Required Permission::
+link:Permissions#bcp-cmd-zip[`block-compression.cmd.compress`]
+
+Usage::
+`/bcp compress`
+
 Examples::
 +
 --
+.Opens the compression GUI
 ----
 /bcp compress
+/bc cmp
 /bc zip
 ----
 --
 
 
+[#bcp-give]
 === `/bcp give`
 
+Gives the target player one or more stacks of items compressed to the target level.
+
 Arguments::
-. `player`{required}
-. `item`{required}
++
+[cols="1m,3a"]
+|===
+| <player>{required} | Target player name
+| <item>{required}   | Item to give
+| <level>{required}  | Compression level [1-9]
+| [qty]              | Quantity to give
+|===
+
+Required Permission::
+link:Permissions#bcp-cmd-give[`block-compression.cmd.give`]
+
+Usage::
+`/bcp give <player> <item> <level> [qty]`
+
+Examples::
++
+--
+.Gives a stack of 3 acacia_doors compressed to level 2
+----
+/bcp give Player acacia_door 2 3
+----
+.Gives a stack of 1 egg compressed to level 9
+----
+/bc give Player egg 9
+----
+--
+
+
+[#bcp-reload]
+=== `/bcp reload`
+
+Reloads the Block Compression plugin configuration.
+
+Required Permission::
+link:Permissions#bcp-cmd-reload[`block-compression.cmd.reload`]
+
+Usage::
+`/bcp reload`
+
+Examples::
++
+--
+.Reloads the plugin config
+----
+/bcp reload
+----
+--
+
+
+== `/compress`
+
+Opens the item compression GUI for the calling player as if they had used the compressor item.
+
+Shortcut for <<bcp-compress>>.
+
+Aliases::
+* `/cmp`
+* `/zip`
+
+
+Required Permission::
+link:Permissions#bcp-cmd-zip[`block-compression.cmd.compress`]
+
+Usage::
+`/compress`
+
+Examples::
++
+--
+.Open compression GUI
+----
+/compress
+/cmp
+/zip
+----
+--
