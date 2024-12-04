@@ -1,5 +1,7 @@
 = How To
 :icons: font
+:source-highlighter: highlight.js
+:highlightjs-theme: atom-one-light
 
 == Change Compression Tool Texture
 

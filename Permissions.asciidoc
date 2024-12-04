@@ -1,0 +1,29 @@
+= Permissions
+
+`block-compression.*`::
+Grants *all* permissions listed below.
+
+== Items
+
+`block-compression.item.*`::
+Grants all of the following item permissions.
+
+`block-compression.item.tool`::
+Grants permission to craft and/or use the item compression tool.
+
+== Commands
+
+`block-compression.cmd.*`::
+Grants all of the following command permissions.
+
+`block-compression.cmd.compress`::
+Grants use of the commands:
++
+* `/bcp compress`
+* `/compress`
+
+`block-compression.cmd.give`::
+Grants use of the `/bcp give` command.
+
+`block-compression.cmd.reload`::
+Grants use of the `/bcp reload` command.

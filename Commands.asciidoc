@@ -1,0 +1,56 @@
+= Commands
+:icons: font
+:required: pass:[<span style="color: red;">*</span>]
+
+ifdef::env-github[]
+:required: $\color{red}{\textsf{*}}$
+:tip-caption: :warning:
+endif::env-github[]
+
+== `/bcp`
+
+Aliases::
+* `/bc`
+
+Arguments::
+. `subcommand`{required}
+
+Subcommands::
+* `compress`
+* `give`
+* `reload`
+
+Usage::
+`/bcp <subcommand> [options]`
+
+Root plugin command, used as a container for all commands in the Block Compression plugin.
+
+=== `/bcp compress`
+
+Aliases::
+* `cmp`
+* `zip`
+
+Usage::
+`/bcp compress`
+
+Opens the item compression GUI for the calling player as if they had used the compressor item.
+
+[WARNING]
+Cannot be used from the server console.
+
+Examples::
++
+--
+----
+/bcp compress
+/bc zip
+----
+--
+
+
+=== `/bcp give`
+
+Arguments::
+. `player`{required}
+. `item`{required}
