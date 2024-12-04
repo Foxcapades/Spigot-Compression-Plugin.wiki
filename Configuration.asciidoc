@@ -1,7 +1,5 @@
 = Configuration
-:icons: image
-:iconsdir: img/icon
-:icontype: svg
+:icons: font
 :required: pass:[<span style="color: red;">*</span>]
 :source-highlighter: highlight.js
 :highlightjs-theme: atom-one-light
@@ -9,12 +7,14 @@
 :repo-url: https://github.com/Foxcapades/Spigot-Compression-Plugin
 :blob-url: {repo-url}/blob/v2-development
 
-:warning-caption: warning
-
 ifdef::env-github[]
-:warning-caption: image:img/icon/warning.svg[]
 :required: $\color{red}{\textsf{*}}$
-:important-caption: :bangbang:
+:warning-caption: :warning:
+:caution-caption: :fire:
+:important-caption: :exclamation:
+:note-caption: :paperclip:
+:tip-caption: :bulb:
+:warning-caption: :warning:
 endif::env-github[]
 
 == Plugin Options
@@ -232,8 +232,26 @@ subtract the target items or blocks from the list of what may be compressed.
 For example, adding the line `minecraft:egg` or simply `egg` to the
 `disabled-items.txt` file will prevent users from compressing stacks of eggs.
 
+Example::
++
+.disabled-items.txt
+[source]
+----
+minecraft:egg
+minecraft:stick
+----
+
 === Enabling Compression
 
 If there are custom items or blocks, or items/blocks that are disabled by
 default in the plugin, they may be enabled for compression by adding them to the
 `enabled-*` text files.
+
+Example::
++
+.enabled-items.txt
+[source]
+----
+minecraft:diamond
+minecraft:emerald
+----
