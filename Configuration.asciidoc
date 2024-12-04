@@ -1,0 +1,238 @@
+= Configuration
+:icons: image
+:iconsdir: img/icon
+:icontype: svg
+:required: pass:[<span style="color: red;">*</span>]
+:source-highlighter: highlight.js
+:highlightjs-theme: atom-one-light
+
+:repo-url: https://github.com/Foxcapades/Spigot-Compression-Plugin
+:blob-url: {repo-url}/blob/v2-development
+
+:warning-caption: warning
+
+ifdef::env-github[]
+:required: $\color{red}{\textsf{*}}$
+:important-caption: :bangbang:
+endif::env-github[]
+
+== Plugin Options
+
+.Default Config
+[%collapsible]
+====
+[source, yaml]
+----
+# Plugin version, used internally to determine if the config needs to be
+# updated.
+version: 2.0.0
+
+# Sets whether trace/debug logging should be enabled.
+trace-logging: false
+
+locale: en_us
+
+# Defines recipes for the block compression plugin.
+zip-tool:
+  texture: 6e78c297c065e5a7e42fbe4bfeef81797e2bab95cce3278640d3df29e18d14dd
+  recipe:
+    # Inputs needed for crafting the item.
+    #
+    # Each item must have a 1-letter key which is used in the 'layout' value to
+    # represent the ingredient (or empty slot) in the recipe.
+    #
+    # Empty slots may be represented with a value that is either a YAML null
+    # or 'minecraft:air'.
+    ingredients:
+      I: minecraft:iron_ingot
+      G: minecraft:gold_ingot
+      R: minecraft:redstone_block
+
+    # Layout of the items in the crafting grid using the identifier letters
+    # defined in the 'items' object above.
+    #
+    # This value must contain exactly 9 non-space characters that each
+    # correspond to a key in the 'items' block above.
+    #
+    # Space characters and newlines are ignored.
+    layout: >-
+      GIG
+      IRI
+      GIG
+----
+====
+
+=== General Settings
+
+
+[#opt-version]
+==== `version`
+
+Type:: `string`
+
+The version of the plugin that last wrote to the configuration file.  This value
+is used internally by the plugin to determine whether the configuration file
+needs to be updated.
+
+[WARNING]
+This setting should not be manually altered unless you know exactly what you are
+doing.
+
+
+[#opt-trace]
+==== `trace-logging`
+
+Type:: `boolean`
+
+Whether plugin debug/trace level logging should be enabled.
+
+
+[#opt-locale]
+==== `locale`
+
+Type:: `string`
+
+Locale used for translations.
+
+This value must match an existing localization value that is either present in
+the plugin or in the plugin config directory.
+
+See link:Localization[] for more information.
+
+[WARNING]
+Changing this setting will not change the name of already existing compressed
+item stacks or compression tool items!
+
+
+[#opt-zip-tool]
+==== `zip-tool`
+
+Type:: `object`
+
+Compresion tool item options.
+
+[#opt-zip-tool-texture]
+===== `texture`
+
+Type:: `string`
+
+ID string for the minecraft skin that will be used as the compression tool's
+texture.
+
+[WARNING]
+Changing this setting will not change the texture of already existing
+compression tool items!
+
+[#opt-zip-tool-recipe]
+===== `recipe`
+
+Type:: `object`
+
+Crafting recipe for the compression tool item.
+
+
+[#opt-zip-tool-recipe-ingredients]
+====== `ingredients`
+
+Type:: `object`
+
+Mapping of recipe ingredients to one letter identifiers that are used in the
+<<opt-zip-tool-recipe-layout>>.
+
+To define a blank space in the recipe's crafting grid layout, create an
+identifier with the value of `null`, `air`, or `minecraft:air`.
+
+[IMPORTANT]
+All letters used in the <<opt-zip-tool-recipe-layout>> value MUST appear in this
+mapping.
+
+Example::
++
+[source, yaml]
+----
+# Ingredients for a recipe that only uses `minecraft:gold_ingot` with blank
+# spaces in the grid layout.
+ingredients:
+  N: null
+  I: gold_ingot
+----
+
+[#opt-zip-tool-recipe-layout]
+====== `layout`
+
+Type:: `string`
+
+Crafting grid layout for the recipe.  Space characters and newlines are ignored.
+
+Each letter in this string corresponds to a key in the
+<<opt-zip-tool-recipe-ingredients>> mapping.
+
+[IMPORTANT]
+This value must contain exactly 9 non-space, non-line-break characters.
+
+Example::
++
+[source, yaml]
+----
+# Creates a layout that is an X of gold ingots (based on the ingredients example
+# above).
+layout: >-
+  INI
+  NIN
+  INI
+----
+
+As space characters are ignored, the layout string may be formatted in a variety
+of ways, such as:
+
+Examples::
++
+[source, yaml]
+----
+# All in one line
+layout: ININININI
+
+# Spaced out for readability
+layout: >-
+  I N I
+  N I N
+  I N I
+
+# Why would you even
+layout: |
+  I     NI
+  NIN I
+  N
+  I
+----
+
+== Compressible Item Lists
+
+In addititon to the `config.yml` file, the Block Compression plugin makes use of
+4 additional text files which may be altered to customize what items and blocks
+are included or excluded from what may be compressed.
+
+* `disabled-blocks.txt`
+* `disabled-items.txt`
+* `enabled-blocks.txt`
+* `enabled-items.txt`
+
+For a complete list of the items and blocks and their rules, see the files:
+link:{blob-url}/src/main/resources/blocks/minecraft.tsv[blocks/minecraft.tsv]
+and link:{blob-url}/src/main/resources/items/minecraft.tsv[items/minecraft.tsv].
+
+
+
+=== Disabling Compression
+
+Each line that is added to either of the `disabled-*` text files will be used to
+subtract the target items or blocks from the list of what may be compressed.
+
+For example, adding the line `minecraft:egg` or simply `egg` to the
+`disabled-items.txt` file will prevent users from compressing stacks of eggs.
+
+=== Enabling Compression
+
+If there are custom items or blocks, or items/blocks that are disabled by
+default in the plugin, they may be enabled for compression by adding them to the
+`enabled-*` text files.
