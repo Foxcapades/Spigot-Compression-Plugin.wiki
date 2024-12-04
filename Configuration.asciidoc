@@ -12,6 +12,7 @@
 :warning-caption: warning
 
 ifdef::env-github[]
+:warning-caption: image::img/icon/warning.svg[]
 :required: $\color{red}{\textsf{*}}$
 :important-caption: :bangbang:
 endif::env-github[]
